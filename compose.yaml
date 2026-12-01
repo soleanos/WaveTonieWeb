@@ -1,0 +1,19 @@
+services:
+  wavetonie:
+    build: .
+    image: wavetonie:local
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      WAVETONIE_PASSWORD: ${WAVETONIE_PASSWORD:?Configure WAVETONIE_PASSWORD dans .env}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,[::1]}
+      ALLOW_INSECURE_LAN: ${ALLOW_INSECURE_LAN:-false}
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 1500m
+    cpus: 2.0
+    restart: unless-stopped

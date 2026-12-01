@@ -1,0 +1,7 @@
+services:
+  wavetonie:
+    volumes:
+      - ./certs:/certs:ro
+    command: ["python","-m","uvicorn","app.main:app","--host","0.0.0.0","--port","8080","--workers","1","--no-access-log","--no-proxy-headers","--ssl-keyfile","/certs/key.pem","--ssl-certfile","/certs/cert.pem"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://127.0.0.1:8080/api/health',context=ssl._create_unverified_context(),timeout=3)"]
