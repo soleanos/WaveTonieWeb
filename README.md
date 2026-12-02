@@ -95,20 +95,10 @@ L'alternative pour un usage durable : Tailscale/VPN privé et reverse proxy HTTP
 
 Si le téléphone ne voit pas le serveur : pare-feu Windows, profil réseau privé, autorisation Docker/port 8080 sur le réseau local uniquement, isolation Wi-Fi invités, IP correcte. Ne redirige pas le port de ta box Internet. Si tu as lié le port uniquement à l'IP LAN, l'URL localhost peut ne plus répondre : utilise l'IP LAN sur le PC aussi.
 
-## 5. Mettre sur GitHub
+## 5. GitHub
 
-Crée un dépôt GitHub vide **privé** au départ (aucun README généré si tu veux pousser directement). Depuis le dossier :
-
-```powershell
-git init -b main
-git add .
-git status --short
-git commit -m "Initial WaveTonie Web"
-git remote add origin https://github.com/TON-COMPTE/wavetonie-web.git
-git push -u origin main
-```
-
-Inspecte impérativement `git status --short` avant le commit : `.env`, `certs/`, MP3, logs et caches sont ignorés. Si un secret a été commité par erreur, révoque-le/change-le immédiatement ; une suppression du fichier seule ne suffit pas à le retirer de l'historique. Aucun identifiant Tonies, clé API ou token GitHub n'est inclus dans cette archive. Aucun push n'a été exécuté pour toi.
+Les libs libres utilisées dans ce projets sont souvent amenées à être msies à jour pour suivre les évolutions de youtube. 
+Ce projet sur GITHUB permet donc de suivre de manière automatisé les évolutions
 
 ### Dépendances et mises à jour
 
