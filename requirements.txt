@@ -1,5 +1,5 @@
 fastapi==0.165.0
 starlette==1.10.0
 uvicorn==0.48.0
-httpx==0.28.1
+httpx==0.29.0
 yt-dlp[default]==2026.11.23
