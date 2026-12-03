@@ -1,5 +1,5 @@
 FROM denoland/deno:bin-2.6.0 AS deno
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 DENO_DIR=/tmp/deno HOME=/tmp
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=deno /deno /usr/local/bin/deno
